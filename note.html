@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>笔记 · 学习笔记</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c6b58'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('notes-theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body class="page-note">
+
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">学习笔记<em>Notes</em></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="ghost-link" href="index.html">全部笔记</a>
+      <a class="ghost-link" href="editor.html">写笔记</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap wrap-note" id="noteRoot">
+  <article class="article" id="article">
+    <p class="loading">正在载入…</p>
+  </article>
+  <aside class="toc" id="toc" hidden>
+    <p class="toc-title">本页目录</p>
+    <nav id="tocNav"></nav>
+  </aside>
+</main>
+
+<nav class="pager" id="pager"></nav>
+
+<footer class="foot">
+  <p><a href="index.html">← 返回全部笔记</a></p>
+</footer>
+
+<script src="assets/notes.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/note.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学习笔记 · Notes</title>
+<meta name="description" content="《人工智能应用》课程学习笔记：Skill 部署、笔记方法与静态站点上线。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c6b58'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  // 在首次绘制前应用主题，避免闪白
+  (function () {
+    try {
+      var t = localStorage.getItem('notes-theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">学习笔记<em>Notes</em></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="ghost-link" href="editor.html">写笔记</a>
+      <span class="ghost-link" id="topCount"></span>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1 class="hero-title">学习笔记</h1>
+    <p class="hero-sub">把学到的东西，写成别人也能用的东西。</p>
+    <p class="hero-meta" id="stats"></p>
+  </section>
+
+  <div class="notice" id="localNotice" hidden>
+    <span id="localNoticeText"></span>
+    <a class="btn btn-sm" href="editor.html">打开编辑器</a>
+  </div>
+
+  <section class="controls">
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.4 15.4L21 21"/></svg>
+      <input id="search" type="search" placeholder="搜索标题、正文或标签…" autocomplete="off" spellcheck="false">
+      <kbd class="kbd">/</kbd>
+    </div>
+    <div class="tag-row" id="tags"></div>
+  </section>
+
+  <section class="list" id="list" aria-live="polite"></section>
+
+  <p class="empty" id="empty" hidden>没有匹配的笔记。试试更短的关键词，或点「全部」。</p>
+
+</main>
+
+<footer class="foot">
+  <p>纯静态 · 零依赖 · 无需构建工具 —— 笔记由 Markdown 编译而来，可直接部署到 GitHub Pages。</p>
+</footer>
+
+<script src="assets/notes.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

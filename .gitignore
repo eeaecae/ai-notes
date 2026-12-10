@@ -1,0 +1,17 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 工具生成的本地数据，不要提交
+.workbuddy-ai/
+
+# Python
+__pycache__/
+*.pyc
+
+# 临时调试文件（下划线开头）
+_*.html
+_*.png

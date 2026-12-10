@@ -1,0 +1,3 @@
+# 统一换行符，避免 Windows 下反复出现 CRLF 变更
+* text=auto eol=lf
+*.png binary

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>写笔记 · 学习笔记</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c6b58'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('notes-theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body class="page-note">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">学习笔记<em>Notes</em></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="ghost-link" href="index.html">全部笔记</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap wrap-editor">
+
+  <div class="editor-head">
+    <h1 id="editorTitle">写一篇笔记</h1>
+    <p class="hero-sub">先用 Markdown 写下来。保存后立刻能在站点里读到；导出 <code>.md</code> 放进 <code>notes/</code>，跑一次 <code>python build.py</code>，它就成了正式笔记。</p>
+  </div>
+
+  <div class="notice" id="saveNotice" hidden>
+    <span id="saveText">未保存的更改</span>
+    <span class="notice-sep" aria-hidden="true"></span>
+    <span class="notice-hint">Ctrl / ⌘ + S 保存</span>
+  </div>
+
+  <form id="form" autocomplete="off" novalidate>
+
+    <div class="field-row">
+      <div class="field field-wide">
+        <label for="fTitle">标题</label>
+        <input id="fTitle" name="title" type="text" placeholder="这篇笔记叫什么" required>
+      </div>
+      <div class="field field-narrow">
+        <label for="fDate">日期</label>
+        <input id="fDate" name="date" type="date">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="fSubtitle">副标题 <span class="opt">可选</span></label>
+      <input id="fSubtitle" name="subtitle" type="text" placeholder="一句话说明它解决了什么问题">
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="fTags">标签</label>
+        <input id="fTags" name="tags" type="text" placeholder="部署, 复盘">
+        <p class="hint">用逗号分隔，会显示在列表页的筛选条里。</p>
+      </div>
+      <div class="field">
+        <label for="fSummary">摘要 <span class="opt">可选</span></label>
+        <textarea id="fSummary" name="summary" rows="3" placeholder="列表页显示的摘要，一到两句。留空则取正文开头。"></textarea>
+      </div>
+    </div>
+
+    <div class="editor-split">
+      <div class="pane">
+        <div class="pane-head">
+          <span>正文 · Markdown</span>
+          <span id="draftId" class="pane-meta"></span>
+        </div>
+        <textarea id="fContent" name="content" spellcheck="false" placeholder="## 小标题
+
+正文段落。
+
+- 列表项
+- 列表项
+
+> 引用
+
+```
+代码块
+```"></textarea>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head">
+          <span>预览</span>
+          <span class="pane-meta" id="previewMeta">0 字</span>
+        </div>
+        <div class="preview"><div class="prose" id="preview"></div></div>
+      </div>
+    </div>
+
+    <div class="editor-actions">
+      <button class="btn btn-primary" type="submit" id="btnSave">保存草稿</button>
+      <button class="btn" type="button" id="btnExport">下载 .md</button>
+      <a class="btn" id="btnView" href="#" hidden>在站点中查看</a>
+      <span class="spacer"></span>
+      <button class="btn btn-danger" type="button" id="btnDelete" hidden>删除草稿</button>
+    </div>
+
+    <p class="editor-tip">
+      草稿存在这台浏览器的 localStorage 里，换设备看不到，也不会进仓库。
+      想让它成为正式笔记：<b>下载 .md</b> → 放进 <code>notes/</code> → <code>python build.py</code> → 删掉本地草稿。
+    </p>
+  </form>
+
+  <section class="drafts" id="drafts" hidden>
+    <h2 class="drafts-title">本地草稿 <span id="draftCount"></span></h2>
+    <div id="draftList"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p><a href="index.html">← 返回全部笔记</a></p>
+</footer>
+
+<script src="assets/notes.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/editor.js"></script>
+</body>
+</html>
